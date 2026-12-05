@@ -1,0 +1,1021 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mejorana del Monte | Investigación</title>
+
+<style>
+:root {
+  --verde: #254c3b;
+  --verde2: #47775b;
+  --claro: #edf3e8;
+  --crema: #faf7ed;
+  --dorado: #c49a52;
+  --texto: #29352c;
+  --blanco: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--crema);
+  color: var(--texto);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+header {
+  min-height: 370px;
+  background: linear-gradient(120deg, #193d2e, #52785a);
+  color: white;
+  text-align: center;
+  padding: 75px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+header .subtitulo {
+  letter-spacing: 4px;
+  font-size: 11px;
+  color: #e5d4a8;
+  text-transform: uppercase;
+}
+
+header h1 {
+  font-size: clamp(35px, 7vw, 65px);
+  letter-spacing: 3px;
+  margin: 18px 0;
+  line-height: 1.15;
+}
+
+header h2 {
+  font-size: 16px;
+  font-weight: normal;
+  font-style: italic;
+  color: #e7eadc;
+}
+
+header p {
+  margin-top: 18px;
+  font-size: 12px;
+}
+
+nav {
+  background: #193d2e;
+  padding: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 11px;
+  padding: 7px 11px;
+  border-radius: 20px;
+}
+
+nav a:hover {
+  background: var(--dorado);
+  color: #172c20;
+}
+
+main {
+  width: min(1100px, 93%);
+  margin: 35px auto;
+}
+
+section {
+  margin-bottom: 35px;
+  scroll-margin-top: 80px;
+}
+
+.titulo-seccion {
+  color: var(--verde);
+  font-size: 23px;
+  border-bottom: 2px solid var(--dorado);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+h3 {
+  color: var(--verde2);
+  font-size: 16px;
+  margin: 20px 0 9px;
+}
+
+h4 {
+  color: var(--verde);
+  margin: 12px 0 5px;
+  font-size: 14px;
+}
+
+p { margin: 9px 0; }
+
+ul {
+  padding-left: 23px;
+  margin: 9px 0;
+}
+
+li { margin: 4px 0; }
+
+.card {
+  background: white;
+  border-radius: 13px;
+  padding: 22px;
+  margin: 15px 0;
+  box-shadow: 0 4px 15px #263b2810;
+  border: 1px solid #e5e9df;
+}
+
+.destacado {
+  background: var(--claro);
+  border-left: 4px solid var(--verde2);
+  padding: 17px;
+  border-radius: 8px;
+  margin: 15px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.foto {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.foto-card {
+  overflow: hidden;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px #263b2810;
+}
+
+.foto-card p {
+  padding: 10px 14px;
+  font-size: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  background: white;
+  font-size: 12px;
+}
+
+th {
+  background: var(--verde);
+  color: white;
+  text-align: left;
+}
+
+th, td {
+  padding: 11px;
+  border: 1px solid #dfe5dc;
+}
+
+tr:nth-child(even) { background: #f0f4ed; }
+
+.etiqueta {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #e5eee3;
+  color: var(--verde);
+  font-size: 10px;
+  margin: 3px;
+}
+
+.numero {
+  color: var(--dorado);
+  font-weight: bold;
+  margin-right: 7px;
+}
+
+.receta {
+  border-top: 3px solid var(--dorado);
+}
+
+.receta h3 { margin-top: 0; }
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ccd7ca;
+  border-radius: 8px;
+  font-family: Arial;
+  font-size: 13px;
+}
+
+button {
+  background: var(--verde);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+button:hover { background: var(--verde2); }
+
+.comentario {
+  background: #f0f4ed;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 9px;
+}
+
+.comentario strong { color: var(--verde); }
+
+footer {
+  background: #193d2e;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+  font-size: 12px;
+}
+
+@media(max-width:600px) {
+  header { min-height: 300px; padding: 45px 15px; }
+  nav { position: relative; }
+  nav a { font-size: 10px; }
+  .titulo-seccion { font-size: 20px; }
+  .card { padding: 16px; }
+  table { font-size: 10px; }
+  th, td { padding: 7px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <span class="subtitulo">BOTÁNICA · ETNOBOTÁNICA · CIENCIA</span>
+  <h1>MEJORANA<br>DEL MONTE</h1>
+  <h2>Investigación botánica, etnobotánica, química y cultural</h2>
+  <p>SANTIAGO YECHE · JOCOTITLÁN · ESTADO DE MÉXICO</p>
+</header>
+
+<nav>
+<a href="#identificacion">Identificación</a>
+<a href="#origen">Origen</a>
+<a href="#botanica">Botánica</a>
+<a href="#partes">Partes</a>
+<a href="#usos">Usos tradicionales</a>
+<a href="#quimica">Química</a>
+<a href="#farmacologia">Propiedades</a>
+<a href="#eficacia">Eficacia</a>
+<a href="#ecologia">Ecología</a>
+<a href="#manejo">Manejo</a>
+<a href="#salud">Salud</a>
+<a href="#legal">Marco legal</a>
+<a href="#importancia">Importancia</a>
+<a href="#recetas">Preparaciones</a>
+<a href="#comentarios">Comentarios</a>
+</nav>
+
+<main>
+
+<!-- 1. IDENTIFICACIÓN -->
+
+<section id="identificacion">
+<h2 class="titulo-seccion">01. Identificación de la planta</h2>
+
+<div class="card">
+<p>La mejorana del monte es el nombre común con el que se conoce a una planta aromática de crecimiento silvestre, utilizada tradicionalmente por sus posibles aplicaciones medicinales.</p>
+
+<p>En esta investigación se toma como referencia la especie <i>Salvia ballotiflora</i> Benth., perteneciente a la familia Lamiaceae. Sin embargo, su identificación todavía no está confirmada para los ejemplares de Santiago Yeche.</p>
+
+<h3>Clasificación científica de referencia</h3>
+
+<table>
+<tr><th>Clasificación</th><th>Nombre</th></tr>
+<tr><td>Reino</td><td>Plantae</td></tr>
+<tr><td>División</td><td>Tracheophyta</td></tr>
+<tr><td>Orden</td><td>Lamiales</td></tr>
+<tr><td>Familia</td><td>Lamiaceae</td></tr>
+<tr><td>Género</td><td>Salvia</td></tr>
+<tr><td>Especie de referencia</td><td><i>Salvia ballotiflora</i> Benth.</td></tr>
+</table>
+
+<p>La familia Lamiaceae comprende numerosas plantas aromáticas, entre ellas el romero, la hierbabuena y la albahaca. Algunas especies contienen aceites esenciales y otros compuestos vegetales de interés medicinal.</p>
+
+<div class="destacado">
+El nombre científico de la planta local deberá confirmarse mediante una identificación botánica especializada.
+</div>
+</div>
+</section>
+
+<!-- 2. ORIGEN -->
+
+<section id="origen">
+<h2 class="titulo-seccion">02. Origen y presencia en la comunidad</h2>
+
+<div class="card">
+<p>La mejorana del monte forma parte de los conocimientos tradicionales relacionados con las plantas silvestres de Santiago Yeche, localidad perteneciente al municipio de Jocotitlán, Estado de México.</p>
+
+<p>En la comunidad se reconoce como una planta que crece de manera natural, sin necesidad de cultivarse regularmente en huertos familiares. Su presencia en el entorno permite que las personas que la conocen puedan identificarla y aprovecharla de acuerdo con sus prácticas tradicionales.</p>
+
+<p>Su importancia está relacionada tanto con sus características naturales como con los conocimientos transmitidos entre generaciones sobre su identificación, recolección y utilización.</p>
+
+<h3>Aspectos de interés para su estudio</h3>
+<ul>
+<li>Lugares donde se desarrolla.</li>
+<li>Temporadas en las que puede encontrarse.</li>
+<li>Condiciones ambientales de su hábitat.</li>
+<li>Personas que conocen sus usos.</li>
+<li>Formas tradicionales de recolección y preparación.</li>
+</ul>
+
+<p>La documentación de estos conocimientos permite conservar información sobre la relación entre la comunidad y su entorno natural.</p>
+</div>
+</section>
+
+<!-- 3. BOTÁNICA -->
+
+<section id="botanica">
+<h2 class="titulo-seccion">03. Características botánicas</h2>
+
+<div class="card">
+<p>De acuerdo con las fotografías proporcionadas, la mejorana del monte presenta un crecimiento ramificado, numerosos tallos, hojas pequeñas y alargadas, y agrupaciones de flores en los extremos y a lo largo de las ramas.</p>
+
+<h3>Registro fotográfico de la planta</h3>
+
+<div class="grid">
+<div class="foto-card">
+<img class="foto" src="mejorana-1.jpg" alt="Primer ejemplar de mejorana del monte">
+<p>Ejemplar fotografiado en su entorno natural. Se observan hojas, tallos ramificados y agrupaciones florales.</p>
+</div>
+<div class="foto-card">
+<img class="foto" src="mejorana-2.jpg" alt="Planta de mejorana del monte completa">
+<p>Vista general de la planta. Se aprecia su crecimiento, estructura y distribución de las ramas.</p>
+</div>
+</div>
+
+<h3>3.1. Raíz</h3>
+<p>La raíz es la estructura que se desarrolla debajo del suelo.</p>
+<ul>
+<li>Sujeta la planta al terreno.</li>
+<li>Absorbe agua y minerales.</li>
+<li>Transporta sustancias hacia las partes aéreas.</li>
+<li>Almacena determinadas sustancias de reserva.</li>
+</ul>
+
+<h3>3.2. Tallo</h3>
+<p>El tallo sostiene las diferentes partes de la planta y permite el transporte de agua y nutrientes.</p>
+<p>En los ejemplares fotografiados se observan tallos numerosos, delgados y ramificados, con una parte inferior más endurecida.</p>
+<p>Sus funciones son proporcionar soporte, mantener las hojas y flores y conectar las diferentes estructuras vegetales.</p>
+
+<h3>3.3. Hojas</h3>
+<p>En las fotografías se observan hojas pequeñas, estrechas y alargadas, distribuidas a lo largo de los tallos.</p>
+<ul>
+<li>Realizan la fotosíntesis.</li>
+<li>Participan en el intercambio de gases.</li>
+<li>Regulan la pérdida de agua.</li>
+<li>Producen diferentes sustancias necesarias para el metabolismo vegetal.</li>
+</ul>
+<p>Las hojas también son de interés para la investigación de sustancias aromáticas y otros compuestos naturales.</p>
+
+<h3>3.4. Flores</h3>
+<p>Las flores son las estructuras reproductivas de la planta. En las fotografías se observan pequeñas agrupaciones florales, algunas con tonalidades rosadas, rojizas o blanquecinas.</p>
+<ul>
+<li>Participan en la reproducción sexual.</li>
+<li>Favorecen la polinización.</li>
+<li>Atraen insectos que buscan néctar.</li>
+<li>Permiten la formación de frutos y semillas.</li>
+</ul>
+
+<h3>3.5. Frutos</h3>
+<p>Los frutos se desarrollan después de la fecundación de las flores. Su función consiste en proteger las estructuras reproductivas y favorecer la dispersión de las semillas.</p>
+<p>La forma y estructura de los frutos de la planta local todavía deben determinarse.</p>
+
+<h3>3.6. Semillas</h3>
+<p>Las semillas contienen el embrión vegetal y permiten la formación de nuevas plantas cuando encuentran condiciones adecuadas para germinar. Son fundamentales para la reproducción y continuidad de las poblaciones silvestres.</p>
+</div>
+</section>
+
+<!-- 4. PARTES -->
+
+<section id="partes">
+<h2 class="titulo-seccion">04. Función y aprovechamiento de las partes</h2>
+
+<div class="card">
+<p>Cada parte de la mejorana del monte cumple una función biológica y puede tener diferentes posibilidades de aprovechamiento.</p>
+
+<table>
+<tr><th>Parte</th><th>Función biológica</th><th>Interés para su aprovechamiento</th></tr>
+<tr><td>Raíz</td><td>Absorbe agua y minerales.</td><td>No se cuenta con un uso medicinal específico confirmado.</td></tr>
+<tr><td>Tallo</td><td>Sostiene la planta y transporta sustancias.</td><td>Puede estudiarse por sus componentes vegetales.</td></tr>
+<tr><td>Hojas</td><td>Realizan la fotosíntesis.</td><td>Interés por sus sustancias aromáticas y otros metabolitos.</td></tr>
+<tr><td>Flores</td><td>Participan en la reproducción.</td><td>Pueden contener sustancias de interés químico y atraer polinizadores.</td></tr>
+<tr><td>Frutos</td><td>Protegen las estructuras reproductivas.</td><td>Su función principal es reproductiva.</td></tr>
+<tr><td>Semillas</td><td>Permiten la reproducción.</td><td>Se relacionan con la propagación de la planta.</td></tr>
+</table>
+
+<div class="destacado">
+Es importante distinguir entre la función biológica de cada parte y su utilización medicinal. No todas las estructuras vegetales tienen los mismos compuestos ni los mismos posibles efectos.
+</div>
+</div>
+</section>
+
+<!-- 5. USOS -->
+
+<section id="usos">
+<h2 class="titulo-seccion">05. Usos tradicionales</h2>
+
+<div class="card">
+<p>La mejorana del monte tiene interés dentro de la medicina tradicional por los conocimientos relacionados con el aprovechamiento de plantas silvestres.</p>
+
+<p>Su utilización se estudia mediante testimonios de las personas que conocen la planta y mediante la documentación de las prácticas que se realizan en Santiago Yeche.</p>
+
+<h3>5.1. Aplicaciones en la medicina tradicional</h3>
+<p>Las plantas aromáticas se han utilizado tradicionalmente para atender diferentes molestias y como parte de las prácticas de medicina popular.</p>
+<p>En publicaciones relacionadas con <i>Salvia ballotiflora</i> se documenta su utilización tradicional para atender molestias relacionadas con el periodo posparto.</p>
+<p>También se consideran de interés las aplicaciones relacionadas con el bienestar digestivo y otros usos medicinales que puedan documentarse en la comunidad.</p>
+
+<h3>5.2. Preparaciones tradicionales</h3>
+<ul>
+<li><b>Infusiones:</b> se utiliza agua caliente para extraer sustancias solubles de las partes vegetales.</li>
+<li><b>Cocimientos:</b> se someten determinadas partes de la planta al calentamiento en agua.</li>
+<li><b>Preparaciones externas:</b> utilizan material vegetal en aplicaciones sobre la superficie corporal, cuando existe una práctica tradicional documentada.</li>
+</ul>
+
+<h3>5.3. Uso en infusiones o té</h3>
+<p>Una de las formas de aprovechamiento que interesa estudiar es el té de mejorana del monte.</p>
+<p>La infusión consiste en utilizar agua caliente para extraer algunas sustancias solubles presentes en el material vegetal.</p>
+
+<h4>Aspectos de la preparación tradicional</h4>
+<ul>
+<li>Parte de la planta utilizada.</li>
+<li>Uso del material fresco o seco.</li>
+<li>Forma de limpieza.</li>
+<li>Procedimiento de preparación.</li>
+<li>Finalidad tradicional de su consumo.</li>
+<li>Cantidades utilizadas por las personas conocedoras de esta práctica.</li>
+</ul>
+
+<p>El agua caliente permite extraer determinados compuestos, pero no necesariamente todos los principios activos presentes en la planta.</p>
+<p>No se cuenta con una dosis medicinal segura ni con una preparación clínicamente validada para recomendar su consumo.</p>
+
+<h3>5.4. Transmisión del conocimiento tradicional</h3>
+<p>Los conocimientos sobre las plantas medicinales suelen transmitirse mediante la observación, la experiencia y las prácticas familiares.</p>
+<p>En Santiago Yeche es importante reconocer a las personas que conservan estos saberes, pues sus experiencias permiten documentar información sobre la recolección, preparación y aprovechamiento de la mejorana del monte.</p>
+</div>
+</section>
+
+<!-- 6. QUÍMICA -->
+
+<section id="quimica">
+<h2 class="titulo-seccion">06. Composición química y principios activos</h2>
+
+<div class="card">
+<p>Las plantas contienen sustancias naturales que participan en sus procesos de crecimiento, defensa y adaptación al ambiente. Estas sustancias se conocen como metabolitos y pueden presentar diferentes actividades biológicas.</p>
+
+<h3>6.1. Flavonoides</h3>
+<p>Son compuestos fenólicos presentes en numerosas especies vegetales. Se investigan por su actividad antioxidante y por su posible participación en procesos relacionados con la inflamación.</p>
+
+<h3>6.2. Aceites esenciales</h3>
+<p>Son mezclas de sustancias aromáticas volátiles que contribuyen al olor característico de determinadas plantas. Su composición depende de la especie, la parte utilizada y las condiciones ambientales.</p>
+
+<h3>6.3. Ácidos fenólicos</h3>
+<p>Son sustancias vegetales que participan en mecanismos de defensa. Algunos se estudian por su actividad antioxidante y sus posibles efectos biológicos.</p>
+
+<h3>6.4. Taninos</h3>
+<p>Son compuestos fenólicos que pueden encontrarse en diferentes estructuras vegetales. Participan en mecanismos de defensa y pueden interactuar con proteínas y otras sustancias.</p>
+
+<h3>6.5. Saponinas</h3>
+<p>Son sustancias naturales que presentan propiedades surfactantes, es decir, pueden interactuar con el agua y otras sustancias. Se investigan por sus diferentes actividades biológicas.</p>
+
+<h3>6.6. Alcaloides</h3>
+<p>Son compuestos orgánicos nitrogenados presentes en distintas especies vegetales. Sus actividades biológicas son variadas, por lo que es necesario identificarlos y estudiarlos individualmente.</p>
+
+<h3>6.7. Diterpenos</h3>
+<p>Los diterpenos son compuestos naturales formados por unidades de carbono que se encuentran en diferentes especies vegetales.</p>
+
+<p>En <i>Salvia ballotiflora</i> se han identificado diterpenos de interés farmacológico:</p>
+
+<ul>
+<li>Icetexona.</li>
+<li>19-desoxieicetona.</li>
+<li>19-desoxiisocetexona.</li>
+<li>7,20-dihidroanastomosina.</li>
+</ul>
+
+<p>Estos compuestos han sido objeto de investigaciones químicas y farmacológicas.</p>
+
+<div class="destacado">
+La presencia de estos diterpenos está documentada para <i>Salvia ballotiflora</i>, pero no debe atribuirse automáticamente a la mejorana del monte de Santiago Yeche mientras su identidad científica no esté confirmada.
+</div>
+</div>
+</section>
+
+<!-- 7. FARMACOLOGÍA -->
+
+<section id="farmacologia">
+<h2 class="titulo-seccion">07. Propiedades farmacológicas investigadas</h2>
+
+<div class="card">
+<p>Las propiedades farmacológicas son los efectos que pueden producir determinadas sustancias sobre los sistemas biológicos.</p>
+<p>En <i>Salvia ballotiflora</i> se han investigado algunas actividades que permiten conocer el potencial de sus compuestos.</p>
+
+<h3>7.1. Actividad antiinflamatoria</h3>
+<p>Se han estudiado determinados compuestos y extractos de esta especie por su capacidad para modificar respuestas relacionadas con la inflamación.</p>
+
+<h3>7.2. Actividad antioxidante</h3>
+<p>Algunos compuestos vegetales se estudian por su capacidad para participar en la neutralización de especies reactivas. Esta actividad puede evaluarse mediante pruebas de laboratorio.</p>
+
+<h3>7.3. Actividad antidiarreica</h3>
+<p>Se ha investigado la 19-desoxieicetona, un compuesto aislado de <i>Salvia ballotiflora</i>, por su posible actividad antidiarreica en modelos experimentales con animales.</p>
+<p>Los resultados constituyen un antecedente científico, pero no demuestran que el té de la planta sea un tratamiento eficaz o seguro para la diarrea en personas.</p>
+
+<h3>7.4. Actividad antimicrobiana</h3>
+<p>Consiste en la capacidad de una sustancia para inhibir o afectar el desarrollo de microorganismos. Es una propiedad que puede investigarse mediante pruebas de laboratorio utilizando extractos vegetales.</p>
+
+<h3>7.5. Actividad antiséptica y cicatrizante</h3>
+<p>Son propiedades de interés en la investigación de plantas medicinales. Sin embargo, es necesario contar con estudios específicos antes de atribuir estos efectos a la mejorana del monte.</p>
+</div>
+</section>
+
+<!-- 8. EFICACIA -->
+
+<section id="eficacia">
+<h2 class="titulo-seccion">08. Composición química y eficacia</h2>
+
+<div class="card">
+<p>La composición química y la eficacia medicinal son conceptos relacionados, pero diferentes.</p>
+
+<h3>8.1. Composición química</h3>
+<p>Se refiere al conjunto de sustancias que contiene una planta. Estas pueden identificarse mediante análisis de laboratorio que permiten conocer sus características y concentraciones.</p>
+
+<h3>8.2. Investigación de laboratorio</h3>
+<p>Consiste en estudiar extractos o sustancias aisladas para observar sus propiedades y reacciones bajo condiciones controladas. Se pueden evaluar actividades antioxidantes, antiinflamatorias y antimicrobianas.</p>
+
+<h3>8.3. Evidencia experimental</h3>
+<p>Se obtiene mediante investigaciones realizadas en modelos biológicos, como células y animales de laboratorio. Permite conocer posibles mecanismos de acción, pero no garantiza que los mismos efectos ocurran en personas.</p>
+
+<h3>8.4. Evidencia clínica</h3>
+<p>Se obtiene mediante investigaciones realizadas en seres humanos bajo condiciones controladas. Permite evaluar la eficacia, seguridad, dosis, efectos secundarios e interacciones de una preparación.</p>
+
+<h3>8.5. Limitaciones científicas</h3>
+<p>La identificación de sustancias con actividad biológica no significa que consumir la planta completa produzca los mismos efectos.</p>
+<p>Además, los extractos concentrados pueden tener una composición diferente a la de una infusión preparada con agua.</p>
+<p>Por ello, es necesario realizar investigaciones específicas sobre la composición, eficacia y seguridad del té de mejorana del monte.</p>
+</div>
+</section>
+
+<!-- 9. ECOLOGÍA -->
+
+<section id="ecologia">
+<h2 class="titulo-seccion">09. Importancia ecológica</h2>
+
+<div class="card">
+<p>La mejorana del monte tiene interés ecológico por formar parte de la vegetación silvestre y de las relaciones naturales que se desarrollan en su entorno.</p>
+
+<h3>9.1. Relación con los polinizadores</h3>
+<p>Las flores pueden proporcionar alimento a insectos que participan en la polinización. Estos organismos contribuyen a la reproducción de diferentes especies vegetales.</p>
+
+<h3>9.2. Función en el ecosistema</h3>
+<p>Como parte de la vegetación natural, puede participar en las relaciones entre plantas, insectos y otros organismos. También puede contribuir a proporcionar refugio y alimento a pequeños animales.</p>
+
+<h3>9.3. Biodiversidad</h3>
+<p>La conservación de las plantas silvestres ayuda a mantener la diversidad de especies de una región. Cada planta puede cumplir funciones particulares dentro de su ambiente.</p>
+
+<h3>9.4. Conservación de las poblaciones naturales</h3>
+<p>El aprovechamiento de plantas silvestres debe realizarse de manera responsable. La extracción excesiva puede disminuir las poblaciones naturales y afectar su capacidad de reproducción.</p>
+<p>Por ello, es importante evitar arrancar ejemplares completos cuando solamente se necesitan algunas partes.</p>
+</div>
+</section>
+
+<!-- 10. MANEJO -->
+
+<section id="manejo">
+<h2 class="titulo-seccion">10. Cuidados, manejo y condiciones de consumo</h2>
+
+<div class="card">
+<p>El manejo adecuado de la mejorana del monte permite conservar las características del material vegetal y reducir los riesgos de contaminación durante su aprovechamiento.</p>
+
+<h3>10.1. Recolección</h3>
+<ul>
+<li>Confirmar la identidad de la planta.</li>
+<li>Seleccionar ejemplares sanos.</li>
+<li>Evitar plantas cercanas a basureros o zonas contaminadas.</li>
+<li>No recolectar material deteriorado.</li>
+<li>Evitar arrancar las plantas completas innecesariamente.</li>
+<li>Recolectar cantidades moderadas para favorecer su regeneración.</li>
+</ul>
+
+<h3>10.2. Selección del material vegetal</h3>
+<ul>
+<li>Retirar restos de otras plantas.</li>
+<li>Desechar partes podridas o contaminadas.</li>
+<li>Separar las hojas, tallos y flores.</li>
+<li>Evitar mezclar especies diferentes.</li>
+</ul>
+
+<h3>10.3. Limpieza</h3>
+<p>La limpieza permite retirar tierra, polvo, insectos y otros materiales que puedan encontrarse adheridos a la planta.</p>
+<ul>
+<li>Utilizar agua potable cuando sea necesario lavar el material vegetal.</li>
+<li>Evitar dejarlo sumergido durante periodos prolongados.</li>
+<li>Retirar el exceso de agua.</li>
+<li>Utilizar utensilios y superficies limpias.</li>
+</ul>
+
+<h3>10.4. Preparación para el consumo</h3>
+<p>Una de las formas de aprovechamiento que se estudian es la infusión o té. Su preparación utiliza material vegetal correctamente identificado y agua potable caliente para extraer algunas sustancias solubles.</p>
+<p>La cantidad de compuestos extraídos puede depender de:</p>
+<ul>
+<li>La parte de la planta utilizada.</li>
+<li>Si el material está fresco o seco.</li>
+<li>El tamaño de los fragmentos vegetales.</li>
+<li>La temperatura del agua.</li>
+<li>El tiempo de contacto.</li>
+</ul>
+<p>No existe una dosis medicinal validada para la planta local.</p>
+
+<h3>10.5. Secado</h3>
+<p>El secado consiste en retirar la humedad del material vegetal para facilitar su conservación.</p>
+<ul>
+<li>Colocar el material en un espacio limpio y ventilado.</li>
+<li>Evitar la exposición directa y prolongada al sol.</li>
+<li>Distribuir las partes vegetales para evitar acumulaciones.</li>
+<li>Impedir el contacto con superficies sucias.</li>
+<li>Evitar ambientes húmedos que favorezcan la aparición de hongos.</li>
+</ul>
+<p>El secado debe realizarse de manera uniforme para reducir el deterioro del material.</p>
+
+<h3>10.6. Almacenamiento y conservación</h3>
+<ul>
+<li>Utilizar recipientes limpios y completamente secos.</li>
+<li>Preferir envases herméticos.</li>
+<li>Guardar en lugares frescos y secos.</li>
+<li>Proteger de la luz directa.</li>
+<li>Evitar el contacto con sustancias químicas.</li>
+<li>Identificar los recipientes con el nombre de la planta y la fecha de recolección.</li>
+</ul>
+<p>No debe almacenarse material que todavía presente humedad o señales de deterioro.</p>
+
+<h3>10.7. Condiciones que determinan la calidad para el consumo</h3>
+<table>
+<tr><th>Condición</th><th>Importancia</th></tr>
+<tr><td>Identificación botánica</td><td>Evita confundirla con otras especies.</td></tr>
+<tr><td>Estado de la planta</td><td>Permite seleccionar material sano.</td></tr>
+<tr><td>Limpieza</td><td>Reduce la presencia de tierra y contaminantes.</td></tr>
+<tr><td>Humedad</td><td>Su control ayuda a prevenir hongos.</td></tr>
+<tr><td>Secado</td><td>Favorece la conservación.</td></tr>
+<tr><td>Almacenamiento</td><td>Protege contra el deterioro.</td></tr>
+<tr><td>Preparación</td><td>Influye en la extracción de sustancias solubles.</td></tr>
+<tr><td>Tiempo de conservación</td><td>Permite controlar el periodo de almacenamiento.</td></tr>
+</table>
+
+<p>La calidad del material vegetal depende de su identidad, condiciones de recolección, limpieza, conservación y composición química.</p>
+</div>
+</section>
+
+<!-- 11. SALUD -->
+
+<section id="salud">
+<h2 class="titulo-seccion">11. Precauciones y conservación de la salud</h2>
+
+<div class="card">
+<p>El origen natural de una planta no garantiza que sea completamente segura para el consumo humano. Por ello, es necesario considerar diferentes aspectos relacionados con su seguridad.</p>
+
+<h3>11.1. Toxicidad</h3>
+<p>La toxicidad es la capacidad que puede tener una sustancia para producir efectos perjudiciales en un organismo. Es necesario investigar si la planta contiene sustancias que puedan provocar efectos no deseados y conocer sus posibles concentraciones.</p>
+
+<h3>11.2. Contraindicaciones</h3>
+<p>Las contraindicaciones son situaciones en las que el uso de una sustancia puede representar un riesgo.</p>
+<ul>
+<li>Personas con antecedentes de alergias a plantas.</li>
+<li>Mujeres embarazadas o en periodo de lactancia.</li>
+<li>Niñas y niños.</li>
+<li>Personas que utilizan medicamentos regularmente.</li>
+</ul>
+<p>No se cuenta con información suficiente para establecer una lista completa de contraindicaciones específicas de la planta local.</p>
+
+<h3>11.3. Posibles efectos secundarios</h3>
+<p>Los efectos secundarios son reacciones no deseadas que pueden presentarse después de utilizar una sustancia o preparación. Es necesario investigar si los componentes de la planta pueden provocar reacciones adversas.</p>
+
+<h3>11.4. Interacciones</h3>
+<p>Una interacción ocurre cuando una sustancia modifica el efecto de un medicamento u otra sustancia. Por ello, antes de utilizar preparados vegetales junto con medicamentos, es importante contar con información de seguridad.</p>
+
+<h3>11.5. Recomendaciones de seguridad</h3>
+<ul>
+<li>No consumir la planta si existe duda sobre su identificación.</li>
+<li>Evitar material vegetal contaminado o deteriorado.</li>
+<li>No establecer dosis medicinales sin estudios.</li>
+<li>No utilizarla como sustituto de tratamientos médicos.</li>
+<li>Considerar posibles alergias e interacciones.</li>
+<li>Solicitar orientación profesional antes de utilizar preparaciones medicinales.</li>
+</ul>
+</div>
+</section>
+
+<!-- 12. LEGAL -->
+
+<section id="legal">
+<h2 class="titulo-seccion">12. Protección legal y patrimonio cultural</h2>
+
+<div class="card">
+<p>La mejorana del monte puede representar un recurso de importancia cultural y natural cuando sus conocimientos y prácticas de aprovechamiento forman parte de la tradición de una comunidad.</p>
+
+<p>En México existen diferentes disposiciones legales relacionadas con la protección del patrimonio cultural, los conocimientos tradicionales, la salud y los recursos naturales.</p>
+
+<h3>12.1. Artículo 2.º de la Constitución Política de los Estados Unidos Mexicanos</h3>
+<p>Reconoce la composición pluricultural de la nación mexicana y establece derechos de los pueblos y comunidades indígenas y afromexicanas. Entre sus disposiciones se encuentran el reconocimiento y protección del patrimonio cultural, los conocimientos tradicionales y la medicina tradicional, en los términos constitucionales.</p>
+
+<h3>12.2. Ley Federal de Protección del Patrimonio Cultural de los Pueblos y Comunidades Indígenas y Afromexicanas</h3>
+<p>Esta legislación tiene como finalidad proteger el patrimonio cultural y la propiedad intelectual colectiva de los pueblos y comunidades indígenas y afromexicanas.</p>
+<ul>
+<li>Reconocimiento del patrimonio cultural colectivo.</li>
+<li>Protección de conocimientos tradicionales.</li>
+<li>Prevención de la apropiación indebida del patrimonio cultural.</li>
+<li>Establecimiento de mecanismos para proteger los derechos colectivos.</li>
+</ul>
+<p>Su aplicación debe analizarse considerando las comunidades y los derechos protegidos por la ley.</p>
+
+<h3>12.3. Consentimiento libre, previo e informado</h3>
+<p>Es un principio relacionado con el respeto a los derechos colectivos. Implica que el aprovechamiento de conocimientos tradicionales protegidos debe respetar los procedimientos de consentimiento y autorización correspondientes.</p>
+<p>Es especialmente importante cuando se pretende utilizar conocimientos comunitarios con fines comerciales.</p>
+
+<h3>12.4. Ley General de Salud</h3>
+<p>Establece disposiciones para proteger la salud de la población. Contempla aspectos relacionados con la elaboración, regulación y comercialización de productos destinados al consumo humano, incluidos los que se encuentran dentro de las categorías de productos herbolarios.</p>
+
+<h3>12.5. Reglamento de Insumos para la Salud</h3>
+<p>Contiene disposiciones aplicables a los insumos para la salud y contempla la regulación de los remedios herbolarios. Es importante para conocer las condiciones sanitarias que deben cumplirse cuando se pretende elaborar y comercializar determinados productos vegetales.</p>
+
+<h3>12.6. Reglamento de la Ley General de Salud en Materia de Publicidad</h3>
+<p>Regula los mensajes publicitarios relacionados con productos y servicios de salud. Busca evitar afirmaciones engañosas y la atribución de propiedades terapéuticas que no cuenten con el respaldo correspondiente.</p>
+
+<h3>12.7. Ley General de Vida Silvestre y Ley General de Desarrollo Forestal Sustentable</h3>
+<p>Contienen disposiciones relacionadas con la protección, conservación y aprovechamiento de los recursos naturales. Su aplicación depende de las características de la especie, su hábitat y el tipo de aprovechamiento que se realice.</p>
+</div>
+</section>
+
+<!-- 13. IMPORTANCIA -->
+
+<section id="importancia">
+<h2 class="titulo-seccion">13. Importancia de la planta</h2>
+
+<div class="card">
+<p>La mejorana del monte tiene importancia desde diferentes perspectivas: medicinal, ecológica, cultural y científica.</p>
+
+<h3>13.1. Importancia medicinal y etnobotánica</h3>
+<p>Las plantas medicinales forman parte de los conocimientos tradicionales de numerosas comunidades. Su estudio permite documentar las prácticas de aprovechamiento, conocer sus componentes y analizar sus posibles aplicaciones farmacológicas.</p>
+
+<h3>13.2. Importancia ecológica</h3>
+<p>Como planta silvestre, puede contribuir a la biodiversidad de los lugares donde se desarrolla. Sus flores pueden participar en las relaciones con insectos polinizadores y en las interacciones naturales del ecosistema.</p>
+
+<h3>13.3. Importancia cultural</h3>
+<p>Los conocimientos sobre identificación, recolección y preparación de plantas medicinales representan parte de la memoria colectiva de las comunidades. Su documentación permite reconocer las experiencias de las personas que conservan estos saberes y favorecer su transmisión entre generaciones.</p>
+
+<h3>13.4. Importancia científica</h3>
+<p>La investigación de las plantas medicinales permite identificar sus componentes químicos, estudiar sus actividades biológicas y evaluar sus posibles aplicaciones. En las especies del género <i>Salvia</i> se han identificado diferentes sustancias de interés farmacológico, lo que demuestra la importancia de continuar investigando sus características.</p>
+
+<h3>13.5. Aprovechamiento responsable</h3>
+<p>La importancia de una planta medicinal también implica reconocer la necesidad de conservarla. Su aprovechamiento debe evitar la extracción excesiva, respetar los ciclos naturales y considerar tanto la seguridad de las personas como la protección del ambiente.</p>
+
+<div class="destacado">
+En conjunto, la mejorana del monte representa un elemento de interés porque permite relacionar la biodiversidad, los conocimientos tradicionales y la investigación científica.
+</div>
+</div>
+</section>
+
+<!-- PREPARACIONES -->
+
+<section id="recetas">
+<h2 class="titulo-seccion">14. Preparaciones tradicionales y recetario</h2>
+
+<div class="card">
+<p>Las preparaciones con plantas aromáticas pueden variar según las costumbres de cada comunidad y la parte vegetal que se utiliza.</p>
+
+<div class="grid">
+
+<div class="card receta">
+<h3>Infusión tradicional</h3>
+<span class="etiqueta">Preparación con agua caliente</span>
+<p><b>Ingredientes:</b></p>
+<ul>
+<li>Agua potable.</li>
+<li>Material vegetal de mejorana del monte correctamente identificado.</li>
+</ul>
+<p><b>Procedimiento:</b></p>
+<ol>
+<li>Seleccionar el material vegetal.</li>
+<li>Limpiarlo adecuadamente.</li>
+<li>Calentar agua potable.</li>
+<li>Colocar el material vegetal en un recipiente limpio.</li>
+<li>Agregar el agua caliente y dejar reposar.</li>
+</ol>
+<p>Las cantidades medicinales y el tiempo de preparación deben documentarse de acuerdo con la práctica tradicional específica.</p>
+</div>
+
+<div class="card receta">
+<h3>Preparación mediante cocimiento</h3>
+<span class="etiqueta">Método tradicional</span>
+<p><b>Ingredientes:</b></p>
+<ul>
+<li>Agua potable.</li>
+<li>Parte vegetal identificada y seleccionada.</li>
+</ul>
+<p><b>Procedimiento:</b></p>
+<ol>
+<li>Seleccionar el material vegetal.</li>
+<li>Limpiarlo con agua potable cuando sea necesario.</li>
+<li>Colocarlo en un recipiente adecuado con agua.</li>
+<li>Aplicar calentamiento de acuerdo con la práctica que se esté documentando.</li>
+</ol>
+<p>El procedimiento y las cantidades deben registrarse según la preparación tradicional concreta.</p>
+</div>
+
+<div class="card receta">
+<h3>Material vegetal seco</h3>
+<span class="etiqueta">Conservación</span>
+<p><b>Materiales:</b></p>
+<ul>
+<li>Hojas y flores seleccionadas.</li>
+<li>Superficie limpia.</li>
+<li>Recipiente seco y hermético.</li>
+</ul>
+<p><b>Procedimiento:</b></p>
+<ol>
+<li>Seleccionar las partes vegetales.</li>
+<li>Retirar restos de otras plantas.</li>
+<li>Distribuir el material en un lugar limpio y ventilado.</li>
+<li>Permitir el secado uniforme.</li>
+<li>Almacenar en un recipiente limpio y seco.</li>
+</ol>
+</div>
+
+</div>
+
+<div class="destacado">
+Las cantidades de las preparaciones medicinales deben corresponder a prácticas tradicionales documentadas o a formulaciones estudiadas. No se establecen dosis terapéuticas sin información de seguridad.
+</div>
+</div>
+</section>
+
+<!-- RECOMENDACIONES -->
+
+<section id="recomendaciones">
+<h2 class="titulo-seccion">15. Recomendaciones de aprovechamiento</h2>
+
+<div class="card">
+<h3>Para la identificación</h3>
+<ul>
+<li>Observar la forma de las hojas, tallos y flores.</li>
+<li>Registrar fotografías de diferentes etapas de crecimiento.</li>
+<li>Evitar confundir la planta con otras especies aromáticas.</li>
+</ul>
+
+<h3>Para la recolección</h3>
+<ul>
+<li>Seleccionar ejemplares en buenas condiciones.</li>
+<li>Evitar zonas con contaminación.</li>
+<li>Conservar suficientes ejemplares para su reproducción.</li>
+</ul>
+
+<h3>Para la conservación</h3>
+<ul>
+<li>Utilizar recipientes limpios.</li>
+<li>Controlar la humedad.</li>
+<li>Registrar la fecha de recolección.</li>
+<li>Evitar la exposición directa a la luz.</li>
+</ul>
+
+<h3>Para documentar sus usos tradicionales</h3>
+<ul>
+<li>Registrar los testimonios de las personas conocedoras.</li>
+<li>Identificar la parte vegetal utilizada.</li>
+<li>Describir las preparaciones.</li>
+<li>Documentar las cantidades que se utilizan tradicionalmente.</li>
+<li>Registrar las experiencias sin presentarlas como pruebas clínicas.</li>
+</ul>
+</div>
+</section>
+
+<!-- COMENTARIOS -->
+
+<section id="comentarios">
+<h2 class="titulo-seccion">16. Experiencias y comentarios</h2>
+
+<div class="card">
+<p>Este espacio permite compartir experiencias, conocimientos y testimonios relacionados con la mejorana del monte y sus usos tradicionales.</p>
+
+<p>Las experiencias personales ayudan a documentar la relación entre las personas y las plantas medicinales de la comunidad.</p>
+
+<form id="formComentarios">
+<input type="text" id="nombre" placeholder="Escribe tu nombre" required>
+<textarea id="mensaje" rows="4" placeholder="Comparte tu experiencia o comentario..." required></textarea>
+<button type="submit">PUBLICAR COMENTARIO</button>
+</form>
+
+<h3>Comentarios de los visitantes</h3>
+<div id="listaComentarios">
+<p>Aún no hay comentarios. ¡Comparte la primera experiencia!</p>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<h2>MEJORANA DEL MONTE</h2>
+<p>Investigación botánica, etnobotánica, química y cultural.</p>
+<p>Santiago Yeche, Jocotitlán, Estado de México.</p>
+<p>Conocimiento tradicional · Biodiversidad · Investigación científica</p>
+<p>© 2026 · Proyecto de investigación</p>
+</footer>
+
+<script>
+const formulario = document.getElementById("formComentarios");
+const lista = document.getElementById("listaComentarios");
+
+function cargarComentarios() {
+  const comentarios = JSON.parse(
+    localStorage.getItem("comentariosMejorana") || "[]"
+  );
+
+  lista.innerHTML = "";
+
+  if (comentarios.length === 0) {
+    lista.innerHTML = "<p>Aún no hay comentarios. ¡Comparte la primera experiencia!</p>";
+    return;
+  }
+
+  comentarios.forEach(c => {
+    const tarjeta = document.createElement("div");
+    tarjeta.className = "comentario";
+
+    const autor = document.createElement("strong");
+    autor.textContent = c.nombre;
+
+    const contenido = document.createElement("p");
+    contenido.textContent = c.mensaje;
+
+    const fecha = document.createElement("small");
+    fecha.textContent = c.fecha;
+
+    tarjeta.appendChild(autor);
+    tarjeta.appendChild(contenido);
+    tarjeta.appendChild(fecha);
+
+    lista.appendChild(tarjeta);
+  });
+}
+
+formulario.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const nombre = document.getElementById("nombre").value.trim();
+  const mensaje = document.getElementById("mensaje").value.trim();
+
+  if (!nombre || !mensaje) return;
+
+  const comentarios = JSON.parse(
+    localStorage.getItem("comentariosMejorana") || "[]"
+  );
+
+  comentarios.unshift({
+    nombre: nombre,
+    mensaje: mensaje,
+    fecha: new Date().toLocaleDateString("es-MX")
+  });
+
+  localStorage.setItem(
+    "comentariosMejorana",
+    JSON.stringify(comentarios)
+  );
+
+  formulario.reset();
+  cargarComentarios();
+});
+
+cargarComentarios();
+</script>
+
+</body>
+</html>
